@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+    <div class=" wrapper">
+        <div class="title">
+            Laptop Price Predictor
+    </div>
+<br><br>
+    <form action="/" method="POST">
+        <div class="inputfield">
+            <label for="ram">RAM(GB)</label>
+            <input type="text" class="input" name="ram",required>
+        </div>
+        <div class="inputfield">
+            <label for="weight">Weight(Kg)</label>
+            <input type="text" class="input" name="weight" ,required>
+        </div>
+  <div class="check">
+    <div>
+        <label for="touchscreen">Touch Screen</label>
+        <input type="radio" name="display_feature" value="touchscreen">
+    </div>
+    <div>
+        <label for="ips">IPS</label>
+        <input type="radio" name="display_feature" value="ips">
+    </div>
+</div>
+
+
+        <div class="inputfield">
+            <label for="company">Company</label>
+            <div class="custom_select">
+            <select name ="company" id="company"> 
+                <option value="" disabled selected>Select</option> 
+                <option value="Apple">Apple</option>
+                <option value="Dell">Dell</option>
+                <option value="HP">HP</option>
+                <option value="Lenovo">Lenovo</option>
+                <option value="Asus">Asus</option>
+                <option value="Acer">Acer</option>
+                <option value="MSI">MSI</option>
+                <option value="Toshiba">Toshiba</option>
+                <option value="Other">Other</option>
+            </select>
+            </div>
+        </div>
+        <div class="inputfield">
+        <label for="type_name">TypeName</label>
+           <div class="custom_select">
+            <select name ="typename" id="typename"> 
+                <option value="" disabled selected>Select</option> 
+                <option value="Ultrabook">Ultrabook</option>
+                <option value="Notebook">Notebook</option>
+                <option value="Netbook">Netbook</option>
+                <option value="Gaming">Gaming</option>
+                <option value="2 in 1 Convertible">2 in 1 Convertible</option>
+                <option value="Workstation">Workstation</option>
+                  </select>
+            </div>
+        </div>
+
+        <div class="inputfield">
+        <label for="os">Operating System</label>
+           <div class="custom_select">
+            <select name ="os" id="os">  
+                <option value="" disabled selected>Select</option>
+                <option value="Windows">Windows</option>
+                <option value="Mac">Mac</option>
+                <option value="Linux">Linux</option>
+                <option value="Other">Other</option>
+                  </select>
+            </div>
+        </div>
+        <div class="inputfield">
+        <label for="cpu">CPU Brand</label>  
+           <div class="custom_select">
+            <select name ="cpu" id="cpu">  
+                <option value="" disabled selected>Select</option>
+                <option value="Intel Core i7">Intel Core i7</option>
+                <option value="Intel Core i5">Intel Core i5</option>
+                <option value="Intel Core i3">Intel Core i3</option>
+                <option value="Other">Other</option>
+                <option value="AMD">AMD </option>
+                  </select>
+            </div>
+        </div>
+        <div class="inputfield">
+        <label for="cpu">GPU Brand</label>
+           <div class="custom_select">
+            <select name ="gpu" id="gpu">
+                <option value="" disabled selected>Select</option>  
+                <option value="Nvidia">Nvidia</option>
+                <option value="Intel">Intel</option>
+                <option value="AMD">AMD </option>
+                  </select>
+            </div>
+        </div> 
+
+        <div class="inputfield">
+            <input type="submit" value="Predict Price" class="btn">
+        </div>
+    </form>
+            <div class="result">
+            {% if pred_value != 0 %}
+            <p>Estimated Price : LKR {{pred_value}}</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
